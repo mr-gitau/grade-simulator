@@ -1,0 +1,97 @@
+.logo {
+  margin: 0;
+  height: auto;
+  background: transparent;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  --border-right: 6px;
+  --text-stroke-color: #26378C;  /* blue outline */
+  --animation-color: #E3693B;    /* orange glow */
+  --fs-size: 2em;
+  letter-spacing: 3px;
+  text-decoration: none;
+  font-size: var(--fs-size);
+  font-family: "Arial";
+  position: relative;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--text-stroke-color);
+}
+
+/* This creates the animated filling text effect */
+.logo::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: var(--animation-color);
+  width: 0%;
+  border-right: var(--border-right) solid var(--animation-color);
+  overflow: hidden;
+  transition: 0.5s;
+  -webkit-text-stroke: 1px var(--animation-color);
+  white-space: nowrap;
+}
+
+/* Hover effect - text fills from left to right */
+.logo:hover::before {
+  width: 100%;
+  filter: drop-shadow(0 0 23px var(--animation-color));
+}
+
+.minus_two_units {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  height: auto;
+  padding: 3em 4em;
+  gap: 2em;
+  
+  /* Glass effect */
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  
+  /*Border: Increase the last number 0.5 → 0.7 for more visible border
+  Shadows: Increase the opacity values 0.2, 0.1, 0.05 for stronger glow*/
+  
+  border: 1px solid rgba(255, 80, 80, 0.7);
+  box-shadow: 
+    0 0 30px rgba(255, 0, 0, 0.4),
+    0 0 60px rgba(255, 0, 0, 0.3),
+    0 0 90px rgba(255, 0, 0, 0.07);
+  
+  /* Center it */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.h1{
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight:lighter;
+}
+
+.target-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.target {
+    padding: 10px 15px;
+    border: 2px solid #26378C;
+    border-radius: 10px;
+    outline: none;
+    width: 50px;
+    transition: all 0.3s ease;
+}
+
+.target:focus {
+    border-color: #E3693B;
+    box-shadow: 0 0 10px rgba(227, 105, 59, 0.3);
+}

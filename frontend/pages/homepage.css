@@ -14,7 +14,9 @@
   -webkit-backdrop-filter: blur(10px);
   border-radius: 20px;
   
-  /* Enhanced red glow shadow */
+  /*Border: Increase the last number 0.5 → 0.7 for more visible border
+  Shadows: Increase the opacity values 0.2, 0.1, 0.05 for stronger glow*/
+  
   border: 1px solid rgba(255, 80, 80, 0.7);
   box-shadow: 
     0 0 30px rgba(255, 0, 0, 0.4),
@@ -95,3 +97,4 @@
 .minus_one:active {
   transform: translateY(-1px);
 }
+
